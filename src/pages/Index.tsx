@@ -9,6 +9,7 @@ import { lazyNamed } from '@/lib/lazy';
 
 // Below-the-fold sections are separate chunks, fetched shortly before they
 // scroll into view (see LazyMount). The first paint only ships Hero + providers.
+const InsiderOfferCta = lazyNamed(() => import('@/components/InsiderOfferCta'), 'InsiderOfferCta');
 const ComparisonTable = lazyNamed(() => import('@/components/ComparisonTable'), 'ComparisonTable');
 const PricingCalculator = lazyNamed(() => import('@/components/PricingCalculator'), 'PricingCalculator');
 const CreditsHardSell = lazyNamed(() => import('@/components/CreditsHardSell'), 'CreditsHardSell');
@@ -24,6 +25,12 @@ const Index = () => (
     <main>
       <Hero />
       <ProvidersGrid />
+
+      <LazyMount minHeight={200}>
+        <Suspense fallback={null}>
+          <InsiderOfferCta />
+        </Suspense>
+      </LazyMount>
 
       <LazyMount id="comparison" minHeight={700}>
         <Suspense fallback={null}>
